@@ -1,0 +1,41 @@
+name: Node.js CI/CD
+
+# Events that trigger the workflow
+on:
+  push:
+    branches: [master, development]
+  pull_request:
+    branches: [master, development]
+
+#
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+      # Checkout
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Config
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      # Install
+      - name: Install Dependencies
+        run: npm ci # Clean install
+
+      # Run Tests
+      - name: Run Unit Tests (Node:test)
+        run: npm test
+
+      # Build
+      - name: Build TypeScript Project
+        run: npm run build
