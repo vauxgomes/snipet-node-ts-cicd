@@ -19,10 +19,10 @@ class FriendController {
     const { name, age }: FriendCreateData = req.body
 
     try {
-      const id = await FriendService.create({ name, age })
+      const [id] = await FriendService.create({ name, age })
 
       return res.status(201).json({
-        data: { id, name },
+        data: { id: id, name, age },
         message: 'Friend created successfully!'
       })
     } catch (error: any) {

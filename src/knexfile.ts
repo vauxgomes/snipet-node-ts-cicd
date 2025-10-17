@@ -1,12 +1,17 @@
 import type { Knex } from 'knex'
 import path from 'path'
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// Function to get the root directory of the project (because __dirname is not available in ES modules)
+function getRootDir() {
+  const __filename = fileURLToPath(import.meta.url)
+  const __dirname = path.dirname(__filename)
+
+  return path.resolve(__dirname, '..')
+}
 
 // Define the root directory of the project
-const rootDir = path.resolve(__dirname, '..')
+const rootDir = getRootDir()
 
 const config: { [key: string]: Knex.Config } = {
   development: {

@@ -7,6 +7,7 @@
     "start": "node dist/index.js",
     "dev": "nodemon",
     "build": "tsc",
+    "test": "node --loader ts-node/esm --experimental-specifier-resolution=node --test tests/**/*.test.ts",
     "knex": "node --loader ts-node/esm ./node_modules/knex/bin/cli.js --knexfile ./src/knexfile.ts",
     "knex:migrate": "npm run knex -- migrate:latest",
     "knex:rollback": "npm run knex -- migrate:rollback",
@@ -20,12 +21,15 @@
   "dependencies": {
     "express": "^5.1.0",
     "knex": "^3.1.0",
-    "sqlite3": "^5.1.7"
+    "sqlite3": "^5.1.7",
+    "tslib": "^2.8.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^24.8.0",
+    "@types/sinon": "^17.0.4",
     "nodemon": "^3.1.10",
+    "sinon": "^21.0.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
